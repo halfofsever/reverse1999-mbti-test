@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>REVERSE1999 MBTI</title>
+  <meta
+    name="description"
+    content="A Reverse: 1999 inspired SBTI personality assessment prototype with multilingual entry, scenario-based questions, and classified dossier results."
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <main class="app-shell">
+    <section class="screen screen--active intro-screen" id="introScreen">
+      <div class="paper-frame">
+        <div class="intro-grid">
+          <div class="intro-copy">
+            <p class="eyebrow" id="introEyebrow">INITIALIZATION</p>
+            <h1 class="typewriter-title" id="introTitle">REVERSE1999 MBTI</h1>
+            <p class="lead" id="introDescription">
+              在暴雨降临之前，每一个灵魂都有其固定的频率。请选择语言，开启这场关于“自我”的深潜。
+            </p>
+            <p class="language-prompt" id="languagePrompt">
+              语言选择 / Language Selection
+            </p>
+            <div class="language-grid" id="languageGrid" aria-label="Language selection"></div>
+            <p class="footer-note" id="footerNote" hidden></p>
+          </div>
+
+          <div class="intro-visual">
+            <div class="era-badge" id="eraLabel">ST. PAVLOV FOUNDATION / INITIALIZATION FILE</div>
+            <svg class="intro-emblem" viewBox="0 0 420 420" aria-hidden="true">
+              <defs>
+                <linearGradient id="brassGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f3d6a2"/>
+                  <stop offset="50%" stop-color="#c08a44"/>
+                  <stop offset="100%" stop-color="#7f5028"/>
+                </linearGradient>
+              </defs>
+              <circle cx="210" cy="210" r="170" fill="none" stroke="rgba(244, 229, 200, 0.22)" stroke-width="2"/>
+              <circle cx="210" cy="210" r="152" fill="none" stroke="url(#brassGlow)" stroke-width="3" opacity="0.45"/>
+              <g class="rotor">
+                <path d="M210 55 L228 170 L210 192 L192 170 Z" fill="url(#brassGlow)" opacity="0.9"/>
+                <path d="M365 210 L250 228 L228 210 L250 192 Z" fill="url(#brassGlow)" opacity="0.78"/>
+                <path d="M210 365 L228 250 L210 228 L192 250 Z" fill="url(#brassGlow)" opacity="0.72"/>
+                <path d="M55 210 L170 228 L192 210 L170 192 Z" fill="url(#brassGlow)" opacity="0.82"/>
+                <path d="M310 110 L255 188 L232 178 L282 102 Z" fill="url(#brassGlow)" opacity="0.68"/>
+                <path d="M110 110 L188 165 L178 188 L102 138 Z" fill="url(#brassGlow)" opacity="0.6"/>
+                <path d="M110 310 L165 232 L188 242 L138 318 Z" fill="url(#brassGlow)" opacity="0.56"/>
+                <path d="M310 310 L232 255 L242 232 L318 282 Z" fill="url(#brassGlow)" opacity="0.62"/>
+              </g>
+              <g class="gear-band" opacity="0.6">
+                <circle cx="210" cy="210" r="118" fill="none" stroke="rgba(243, 214, 162, 0.7)" stroke-width="2"/>
+                <circle cx="210" cy="210" r="90" fill="none" stroke="rgba(243, 214, 162, 0.35)" stroke-width="1.5"/>
+                <path d="M210 114 L217 130 L235 130 L222 142 L227 160 L210 150 L193 160 L198 142 L185 130 L203 130 Z" fill="#e7cfab" opacity="0.82"/>
+              </g>
+              <g class="suitcase-shadow">
+                <rect x="126" y="148" width="168" height="140" rx="18" fill="rgba(7, 17, 26, 0.84)" stroke="rgba(243, 214, 162, 0.22)" stroke-width="2"/>
+                <path d="M172 148 V118 C172 99 186 86 205 86 H215 C234 86 248 99 248 118 V148" fill="none" stroke="rgba(243, 214, 162, 0.72)" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="210" cy="220" r="44" fill="none" stroke="rgba(243, 214, 162, 0.34)" stroke-width="2"/>
+                <path d="M210 180 L224 220 L210 262 L196 220 Z" fill="rgba(243, 214, 162, 0.76)"/>
+                <circle cx="210" cy="220" r="8" fill="#f3d6a2"/>
+              </g>
+            </svg>
+            <p class="caption" id="introCaption">
+              初始化完成后，档案将自动转入询问阶段。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen quiz-screen" id="quizScreen" hidden>
+      <div class="paper-frame">
+        <div class="screen-head">
+          <div>
+            <p class="eyebrow" id="quizEyebrow">THE INQUIRY</p>
+            <h2 class="section-title" id="quizTitle">拨号询问中</h2>
+          </div>
+
+          <div class="progress-card">
+            <div class="progress-meta">
+              <span id="progressCounter">01 / 12</span>
+              <span id="dimensionTag">EI / 能量来源</span>
+            </div>
+            <div class="progress-bar" aria-hidden="true">
+              <span id="progressFill"></span>
+            </div>
+          </div>
+        </div>
+
+        <p class="translation-note" id="translationNote" hidden></p>
+
+        <article class="question-card">
+          <p class="question-index" id="questionIndexLabel">校准问题 01</p>
+          <h3 class="question-prompt" id="questionPrompt" aria-live="polite"></h3>
+          <p class="question-hint" id="questionHint">请选择更接近你的倾向。</p>
+        </article>
+
+        <div class="choice-grid">
+          <button class="choice-card" data-choice="a" type="button">
+            <span class="choice-letter" id="optionALabel">A 档</span>
+            <span class="choice-copy" id="optionAText"></span>
+          </button>
+          <button class="choice-card" data-choice="b" type="button">
+            <span class="choice-letter" id="optionBLabel">B 档</span>
+            <span class="choice-copy" id="optionBText"></span>
+          </button>
+          <button class="choice-card" data-choice="c" type="button">
+            <span class="choice-letter" id="optionCLabel">C 档</span>
+            <span class="choice-copy" id="optionCText"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen loading-screen" id="loadingScreen" hidden>
+      <div class="paper-frame loading-frame">
+        <div class="loading-core">
+          <div class="loading-ring" id="loadingRing" style="--progress: 0%;">
+            <span id="loadingValue">0%</span>
+          </div>
+          <p class="loading-text" id="loadingText">正在校准时代参数...</p>
+          <p class="loading-subtext" id="loadingSubtext">Calibrating Era Parameters...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen result-screen" id="resultScreen" hidden>
+      <div class="paper-frame result-frame">
+        <div class="result-head">
+          <div>
+            <p class="eyebrow" id="resultEyebrow">CONFIDENTIAL DOSSIER</p>
+            <h2 class="section-title" id="resultTitle">测定完成</h2>
+          </div>
+          <button class="restart-button" id="restartButton" type="button">重塑现实 / Restart</button>
+        </div>
+
+        <p class="translation-note" id="resultTranslationNote" hidden></p>
+
+        <div class="dossier-grid">
+          <aside class="silhouette-card">
+            <div class="silhouette" id="silhouette" data-group="NT">
+              <img class="character-image" id="characterImage" alt="" hidden>
+              <span class="silhouette-badge" id="characterBadge" hidden></span>
+            </div>
+            <div class="persona-meta">
+              <p class="meta-label" id="personaLabel">映射对象</p>
+              <h3 id="characterName">维尔汀 / Vertin</h3>
+              <p id="groupName">守序 / 分析组</p>
+            </div>
+          </aside>
+
+          <section class="type-card">
+            <p class="meta-label" id="classificationLabel">归档代号</p>
+            <div class="type-code" id="typeCode">INTJ</div>
+            <p class="type-alias" id="typeAlias">建筑师 / The Architect</p>
+            <blockquote class="type-quote" id="typeQuote"></blockquote>
+          </section>
+
+          <section class="analysis-card">
+            <p class="meta-label" id="analysisLabel">倾向解析</p>
+            <p class="type-summary" id="typeSummary"></p>
+            <div class="trait-grid" id="traitGrid"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <noscript>
+    <div class="noscript-banner">This prototype requires JavaScript to run the SBTI assessment.</div>
+  </noscript>
+
+  <script src="script.js"></script>
+</body>
+</html>
